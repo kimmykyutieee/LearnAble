@@ -162,12 +162,12 @@ export async function tryOpenAdmin(user) {
 export async function listUsers(actorId) {
   await assertAdmin(actorId);
   const db = await getDb();
-  const rows = await db.getAllAsync('SELECT id, username, role, full_name_enc, failed_attempts, locked_until FROM users ORDER BY id');
+  const rows = await db.getAllAsync('SELECT id, username, role, password_hash, full_name_enc, failed_attempts, locked_until FROM users ORDER BY id');
   const out = [];
   for (const r of rows) {
     let fullName = '(cannot decrypt)';
     try { fullName = await S.decryptText(r.full_name_enc); } catch (e) { /* ignore */ }
-    out.push({ id: r.id, username: r.username, role: r.role, fullName, nameEnc: r.full_name_enc, locked: r.locked_until > Date.now() });
+    out.push({ id: r.id, username: r.username, role: r.role, fullName, nameEnc: r.full_name_enc, passwordHash: r.password_hash, locked: r.locked_until > Date.now() });
   }
   return out;
 }

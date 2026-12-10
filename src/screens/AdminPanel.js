@@ -60,7 +60,8 @@ export default function AdminPanel({ user, onClose, onLoggedOut }) {
             <View key={u.id} style={styles.card}>
               <Text style={styles.name}>{u.fullName} <Text style={styles.role}>({u.role})</Text></Text>
               <Text style={styles.meta}>@{u.username}{u.locked ? '  🔒 locked' : ''}</Text>
-              <Text style={styles.enc} numberOfLines={1}>Stored in DB: {u.nameEnc}</Text>
+              <Text style={styles.enc} numberOfLines={1}>Name in DB: {u.nameEnc}</Text>
+              <Text style={styles.enc} numberOfLines={2}>Password in DB: {u.passwordHash}</Text>
               {u.id !== user.id && (
                 <View style={styles.row}>
                   {u.locked && <Small label="Unlock" onPress={() => run(() => Auth.unlockUser(user.id, u.id), 'User unlocked.')} />}
