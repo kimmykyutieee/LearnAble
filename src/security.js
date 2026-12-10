@@ -66,7 +66,7 @@ export function passwordChecks(password, username = '') {
 
 export function validatePassword(password, username = '') {
   const failed = passwordChecks(password, username).filter((c) => !c.ok);
-  return failed.length ? { ok: false, error: 'Password needs: ' + failed.map((c) => c.label.toLowerCase()).join('; ') + '.' } : { ok: true };
+  return failed.length ? { ok: false, error: 'Password needs: ' + failed.map((c) => c.label.charAt(0).toLowerCase() + c.label.slice(1)).join('; ') + '.' } : { ok: true };
 }
 
 // ---------- Feature 8: input validation / SQL injection ----------
